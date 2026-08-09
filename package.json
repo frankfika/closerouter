@@ -1,0 +1,26 @@
+{
+  "name": "closerouter",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "packageManager": "pnpm@11.20.0",
+  "type": "module",
+  "description": "Local-first BYOK model router and personal AI usage ledger",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --import tsx --watch src/index.ts",
+    "start": "node --env-file-if-exists=.env dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "build:server": "tsc",
+    "build:web": "pnpm --dir web build",
+    "build": "pnpm build:server && pnpm build:web",
+    "test": "tsx --test test/**/*.test.ts",
+    "check": "pnpm typecheck && pnpm test && pnpm build:web"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}
